@@ -1,0 +1,539 @@
+﻿
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Aryan ❤️ Priyanka - Our Love Story</title>
+
+    <link type="text/css" rel="stylesheet" href="./index_files/default.css">
+    <script type="text/javascript" src="./index_files/jquery.min.js"></script>
+    <script type="text/javascript" src="./index_files/jscex.min.js"></script>
+    <script type="text/javascript" src="./index_files/jscex-parser.js"></script>
+    <script type="text/javascript" src="./index_files/jscex-jit.js"></script>
+    <script type="text/javascript" src="./index_files/jscex-builderbase.min.js"></script>
+    <script type="text/javascript" src="./index_files/jscex-async.min.js"></script>
+    <script type="text/javascript" src="./index_files/jscex-async-powerpack.min.js"></script>
+    <script type="text/javascript" src="./index_files/functions.js" charset="utf-8"></script>
+    <script type="text/javascript" src="./index_files/love.js" charset="utf-8"></script>
+    <script type="text/javascript" src="./config.js"></script>
+    <style type="text/css">
+        <!--
+        .STYLE1 {
+            color: #666666
+        }
+
+        -->
+        /* Game Popup Styles */
+        #game-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #game-popup.show {
+            display: flex;
+        }
+        
+        #game-container {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            text-align: center;
+            position: relative;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        #game-icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        
+        #game-title {
+            font-size: 32px;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+        }
+        
+        #game-instruction {
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 30px;
+        }
+        
+        #game-area {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 40px;
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+            transition: transform 0.3s;
+        }
+        
+        .floating-heart:hover {
+            transform: scale(1.3);
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+        
+        #revealed-messages {
+            max-height: 200px;
+            overflow-y: auto;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .revealed-message {
+            padding: 10px;
+            margin: 5px 0;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        #close-game {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            color: white;
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        #close-game:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        #message-count {
+            color: #fff;
+            font-size: 16px;
+            margin-top: 10px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        #message-count span {
+            color: #ffeb3b;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body> 
+    <h1 style="display: flex; align-items: center; justify-content: center; text-align: center;"> For My Beautiful Priyanka ❤️</h1>
+
+
+    <img src="https://ajlovechina.github.io/loveBalloon/static/music.png" style="position: fixed;z-index: 10001;top:100px;right:100px; width: 70px; height: 70px;"
+        onclick="let m = document.querySelector('.song-audio-autoplay'); if (m.paused ) {m.play(); this.className = 'rotateImages'} else {m.pause(); this.className = ''}">
+    <audio class="song-audio-autoplay" controls loop style="display: none;visibility: hidden">
+        <source src="./index_files/music.mp3" type="audio/mp3" />
+    </audio>
+    <style type="text/css">
+        .rotateImages {
+            -webkit-animation: myRotate 10s linear infinite;
+            animation: myRotate 10s linear infinite;
+        }
+
+        @-webkit-keyframes myRotate {
+            0% {
+                -webkit-transform: rotate(0deg);
+            }
+
+            50% {
+                -webkit-transform: rotate(180deg);
+            }
+
+            100% {
+                -webkit-transform: rotate(360deg);
+            }
+        }
+
+        @keyframes myRotate {
+            0% {
+                -webkit-transform: rotate(0deg);
+            }
+
+            50% {
+                -webkit-transform: rotate(180deg);
+            }
+
+            100% {
+                -webkit-transform: rotate(360deg);
+            }
+        }
+    </style>
+    
+
+    <div id="main">
+        <div id="error">
+            Dear Priyanka, In a season where flowers once bloomed, fallen petals now stand as silent witnesses to the
+            relentless passage of time.
+            How can the years we shared be left to drift away like wisps of smoke?
+            Your once gentle smile remains eternally imprinted in my heart, now a bittersweet memory.
+            Can anyone truly fathom the profound depths of this lingering longing?
+            My dearest treasure, though we may be apart, you are still my only one.
+            Love persists amidst the echoes of our past, a poignant ache that refuses to fade away.
+            Forever loving you, even in the silence of our separation.
+        </div>
+        <div id="wrap">
+            <div id="text">
+                <div id="code">
+                </div>
+            </div>
+            <div id="clock-box">
+                <span id="clock-box-inside-text">
+                </span>
+                <div id="clock"></div>
+            </div>
+            <canvas id="canvas" width="1100" height="680"></canvas>
+        </div>
+
+    </div>
+
+    <!-- Game Popup -->
+    <div id="game-popup">
+        <div id="game-container">
+            <button id="close-game">×</button>
+            <div id="game-icon">💝</div>
+            <h2 id="game-title">✨ A Special Surprise for Priyanka ✨</h2>
+            <p id="game-instruction">💖 Click on the floating hearts to discover special messages from Aryan! 💖</p>
+            <div id="game-area"></div>
+            <div id="message-count">Messages found: <span id="count">0</span> / <span id="total">0</span></div>
+            <div id="revealed-messages"></div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        $('#code').html(config.lines.map(item => {
+            return `<span class="say">${item}</span><br>
+						<span class="say"> </span><br>`
+        }).reduce((a, b) => {
+            return a + b;
+        }))
+        $("#clock-box-inside-text").html(`${config.names[0]}<span class="STYLE1"></span> ${config.names[1]}<span class="STYLE1"></span>`)
+    </script>
+
+    <script>
+        (function () {
+            var canvas = $('#canvas');
+
+            if (!canvas[0].getContext) {
+                $("#error").show();
+                return false;
+            }
+
+            var width = canvas.width();
+            var height = canvas.height();
+
+            canvas.attr("width", width);
+            canvas.attr("height", height);
+
+            var opts = {
+                seed: {
+                    x: width / 2 - 20,
+                    color: "rgb(190, 26, 37)",
+                    scale: 2
+                },
+                branch: [
+                    [535, 680, 570, 250, 500, 200, 30, 100, [
+                        [540, 500, 455, 417, 340, 400, 13, 100, [
+                            [450, 435, 434, 430, 394, 395, 2, 40]
+                        ]],
+                        [550, 445, 600, 356, 680, 345, 12, 100, [
+                            [578, 400, 648, 409, 661, 426, 3, 80]
+                        ]],
+                        [539, 281, 537, 248, 534, 217, 3, 40],
+                        [546, 397, 413, 247, 328, 244, 9, 80, [
+                            [427, 286, 383, 253, 371, 205, 2, 40],
+                            [498, 345, 435, 315, 395, 330, 4, 60]
+                        ]],
+                        [546, 357, 608, 252, 678, 221, 6, 100, [
+                            [590, 293, 646, 277, 648, 271, 2, 80]
+                        ]]
+                    ]]
+                ],
+                bloom: {
+                    num: 700,
+                    width: 1080,
+                    height: 650,
+                },
+                footer: {
+                    width: 1200,
+                    height: 5,
+                    speed: 10,
+                }
+            }
+
+            var tree = new Tree(canvas[0], width, height, opts);
+            var seed = tree.seed;
+            var foot = tree.footer;
+            var hold = 1;
+
+            canvas.click(function (e) {
+                var offset = canvas.offset(),
+                    x,
+
+ y;
+                x = e.pageX - offset.left;
+                y = e.pageY - offset.top;
+                if (seed.hover(x, y)) {
+                    hold = 0;
+                    canvas.unbind("click");
+                    canvas.unbind("mousemove");
+                    canvas.removeClass('hand');
+                }
+            }).mousemove(function (e) {
+                var offset = canvas.offset(),
+                    x, y;
+                x = e.pageX - offset.left;
+                y = e.pageY - offset.top;
+                canvas.toggleClass('hand', seed.hover(x, y));
+            });
+
+            var seedAnimate = eval(Jscex.compile("async", function () {
+                seed.draw();
+                while (hold) {
+                    $await(Jscex.Async.sleep(10));
+                }
+                while (seed.canScale()) {
+                    seed.scale(0.95);
+                    $await(Jscex.Async.sleep(10));
+                }
+                while (seed.canMove()) {
+                    seed.move(0, 2);
+                    foot.draw();
+                    $await(Jscex.Async.sleep(10));
+                }
+            }));
+
+            var growAnimate = eval(Jscex.compile("async", function () {
+                do {
+                    tree.grow();
+                    $await(Jscex.Async.sleep(10));
+                } while (tree.canGrow());
+            }));
+
+            var flowAnimate = eval(Jscex.compile("async", function () {
+                do {
+                    tree.flower(2);
+                    $await(Jscex.Async.sleep(10));
+                } while (tree.canFlower());
+            }));
+
+            var moveAnimate = eval(Jscex.compile("async", function () {
+                tree.snapshot("p1", 240, 0, 610, 680);
+                while (tree.move("p1", 500, 0)) {
+                    foot.draw();
+                    $await(Jscex.Async.sleep(10));
+                }
+                foot.draw();
+                tree.snapshot("p2", 500, 0, 610, 680);
+
+                // 会有闪烁不得意这样做, (＞﹏＜)
+                canvas.parent().css("background", "url(" + tree.toDataURL('image/png') + ")");
+                canvas.css("background", "#ffe");
+                $await(Jscex.Async.sleep(300));
+                canvas.css("background", "none");
+            }));
+
+            var jumpAnimate = eval(Jscex.compile("async", function () {
+                var ctx = tree.ctx;
+                while (true) {
+                    tree.ctx.clearRect(0, 0, width, height);
+                    tree.jump();
+                    foot.draw();
+                    $await(Jscex.Async.sleep(25));
+                }
+            }));
+
+            var textAnimate = eval(Jscex.compile("async", function () {
+                var together = new Date(config.date);
+
+                $("#code").show().typewriter(function() {
+                    // Callback when typewriter finishes
+                    showGamePopup();
+                });
+                $("#clock-box").fadeIn(500);
+                
+                while (true) {
+                    timeElapse(together);
+                    $await(Jscex.Async.sleep(1000));
+                }
+            }));
+
+            var runAsync = eval(Jscex.compile("async", function () {
+                $await(seedAnimate());
+                $await(growAnimate());
+                $await(flowAnimate());
+                $await(moveAnimate());
+
+                textAnimate().start();
+
+                $await(jumpAnimate());
+            }));
+
+            runAsync().start();
+        })();
+        
+        // Game functionality
+        var revealedMessages = [];
+        var totalMessages = config.gameMessages ? config.gameMessages.length : 0;
+        var hearts = [];
+        
+        function showGamePopup() {
+            $('#game-popup').addClass('show');
+            $('#total').text(totalMessages);
+            createFloatingHearts();
+        }
+        
+        function createFloatingHearts() {
+            var gameArea = $('#game-area');
+            var areaWidth = gameArea.width();
+            var areaHeight = gameArea.height();
+            
+            // Create hearts with random positions
+            config.gameMessages.forEach(function(message, index) {
+                setTimeout(function() {
+                    var heart = $('<div class="floating-heart">💖</div>');
+                    var x = Math.random() * (areaWidth - 50);
+                    var y = Math.random() * (areaHeight - 50);
+                    
+                    heart.css({
+                        left: x + 'px',
+                        top: y + 'px',
+                        animationDelay: (index * 0.2) + 's'
+                    });
+                    
+                    heart.data('message', message);
+                    heart.data('index', index);
+                    
+                    heart.click(function() {
+                        if (!$(this).hasClass('clicked')) {
+                            revealMessage($(this));
+                        }
+                    });
+                    
+                    gameArea.append(heart);
+                    hearts.push(heart);
+                }, index * 300);
+            });
+        }
+        
+        function revealMessage(heart) {
+            heart.addClass('clicked');
+            var message = heart.data('message');
+            var index = heart.data('index');
+            
+            if (revealedMessages.indexOf(index) === -1) {
+                revealedMessages.push(index);
+                
+                // Add message to revealed messages area
+                var messageDiv = $('<div class="revealed-message">' + message + '</div>');
+                $('#revealed-messages').append(messageDiv);
+                
+                // Update count
+                $('#count').text(revealedMessages.length);
+                
+                // Animate heart
+                heart.css({
+                    transform: 'scale(2)',
+                    opacity: 0
+                });
+                
+                setTimeout(function() {
+                    heart.remove();
+                }, 500);
+                
+                // Scroll to bottom of messages
+                var messagesDiv = $('#revealed-messages');
+                messagesDiv.scrollTop(messagesDiv[0].scrollHeight);
+                
+                // Check if all messages are revealed
+                if (revealedMessages.length === totalMessages) {
+                    setTimeout(function() {
+                        $('#game-instruction').html('🎉🎊 Congratulations Priyanka! You found all the messages! 🎊🎉');
+                        $('#game-icon').html('🎁');
+                    }, 500);
+                }
+            }
+        }
+        
+        // Close game popup
+        $('#close-game').click(function() {
+            $('#game-popup').removeClass('show');
+        });
+        
+        // Close on outside click
+        $('#game-popup').click(function(e) {
+            if (e.target.id === 'game-popup') {
+                $('#game-popup').removeClass('show');
+            }
+        });
+    </script>
+
+</body>
+
+</html>
+
